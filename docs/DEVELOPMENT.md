@@ -18,9 +18,9 @@ Solo necesitas tener instalado en tu PC:
    * [**Dev Containers**](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers) (`ms-vscode-remote.remote-containers`)
    * *(Opcional en Windows)* [**WSL**](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-wsl) (`ms-vscode-remote.remote-wsl`)
 3. **Navegador Web** (**Google Chrome** o **Microsoft Edge**) para abrir `http://localhost:8080` y utilizar el micrófono en las funciones de reconocimiento de voz.
-4. **Backend API (.NET / IIS Express)** ejecutándose en:
+4. **Conexión a Internet** para consumir el Backend API desplegado en Azure:
    ```text
-   https://localhost:44324/api
+   https://webapiupninventario.azurewebsites.net/api
    ```
 
 ---
@@ -118,7 +118,7 @@ Luego abre en el navegador de tu PC:
   3. Inicia nuevamente **Docker Desktop**, espera a que indique *"Engine running"* y vuelve a ejecutar `Dev Containers: Reopen in Container`.
 
 ### 2. Error al iniciar sesión: `Error de conexión con el servidor`
-* **Causa:** El Backend no está corriendo o el navegador bloquea el certificado HTTPS autofirmado de desarrollo (`https://localhost:44324`).
+* **Causa:** Sin conexión al servicio en Azure (`https://webapiupninventario.azurewebsites.net/api`) o el App Service se encuentra en arranque en frío (*cold start*).
 * **Solución:**
-  1. Verifica que la API (.NET / IIS Express) esté activa en `https://localhost:44324/api`.
-  2. Abre `https://localhost:44324/api/Producto/ListarProducto` en una pestaña de Chrome y acepta el certificado local antes de iniciar sesión desde `http://localhost:8080`.
+  1. Verifica que el endpoint responda abriendo `https://webapiupninventario.azurewebsites.net/api/Producto/ListarProducto` en tu navegador.
+  2. Si deseas apuntar temporalmente a un backend local (`https://localhost:44324/api`), actualiza `baseUrl` en `lib/services/`.

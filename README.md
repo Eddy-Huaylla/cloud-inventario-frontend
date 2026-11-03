@@ -21,7 +21,7 @@ Aplicaci√≥n multiplataforma desarrollada en **Flutter** para el control y gesti√
 * **Arquitectura:** MVVM (*Model - View - ViewModel*) con `ChangeNotifier`
 * **Reconocimiento de Voz:** [`speech_to_text`](https://pub.dev/packages/speech_to_text) (`^7.3.0`)
 * **Cliente HTTP:** [`http`](https://pub.dev/packages/http) (`^1.2.0`)
-* **Backend consumido:** API REST (`https://localhost:44324/api`)
+* **Backend consumido:** API REST en Azure (`https://webapiupninventario.azurewebsites.net/api`)
 * **Entorno de Desarrollo:** Docker & VS Code Dev Containers (`.devcontainer`)
 
 ---

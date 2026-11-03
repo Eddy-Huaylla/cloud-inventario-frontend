@@ -5,7 +5,7 @@ import '../models/inventario.dart';
 
 class InventarioService {
   static const String baseUrl =
-      'https://localhost:44324/api';
+      'https://webapiupninventario.azurewebsites.net/api';
 
   // =============================================================
   // REGISTRAR INGRESO
