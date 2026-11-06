@@ -1,0 +1,22 @@
+# Changelog
+
+All notable changes to this project will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+### Added
+- Initial release of the UPN Inventario client application built with Flutter 3.x and Dart 3.x.
+- MVVM architecture pattern implemented with `ChangeNotifier` separating Views, ViewModels, Services, and Models.
+- User authentication screen (`LoginView` / `LoginViewModel`) with credentials validation against the REST API.
+- Inventory entry workflow (`IngresoView`) with manual input and Spanish voice recognition (`speech_to_text`).
+- Inventory exit workflow (`SalidaView`) with available stock validation and voice input support.
+- Inventory movement history screen (`MovimientosView`) with combinable product and user filters.
+- Real-time product search view (`BuscarView`) supporting text filtering and voice commands.
+- Product creation screen (`NuevoProductoView`) with dynamic loading of unit and area catalogs.
+- REST API service integration clients for authentication, combos, products, and inventory endpoints.
+- Consistent UI design system using Material Design 3 (`AppColors`, `AppTextStyles`, `AppTheme`).
+- Dev Container environment with Flutter SDK, Android tooling, and Makefile task runner.
+- Continuous deployment workflow targeting Azure Storage Account static website (`$web`).
