@@ -4,7 +4,7 @@ import 'package:http/http.dart' as http;
 import '../models/producto.dart';
 
 class ProductoService {
-  static const String baseUrl = 'https://localhost:44324/api';
+  static const String baseUrl = 'http://localhost:5000/api';
 
   // =========================================================
   // REGISTRAR PRODUCTO
