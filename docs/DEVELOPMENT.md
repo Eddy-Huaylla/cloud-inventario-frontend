@@ -80,11 +80,15 @@ Luego abre en el navegador de tu PC:
 👉 **[http://localhost:8080](http://localhost:8080)**
 
 #### Otros comandos útiles con `make`:
-* `make install` → Instala dependencias (`flutter pub get`)
-* `make lint` → Analiza el código (`flutter analyze`)
-* `make test` → Ejecuta pruebas (`flutter test`)
-* `make build` → Compila versión Web (`flutter build web`)
-* `make clean` → Limpia artefactos de compilación (`flutter clean`)
+* `make install` → Instala dependencias (`flutter pub get`).
+* `make lint` → Analiza el código (`flutter analyze`).
+* `make test` → Ejecuta pruebas (`flutter test`).
+* `make build` → Compila versión Web para Azure (`flutter build web --release --dart-define=API_URL=...`).
+* `make build-apk` → Compila instalador Android APK (`flutter build apk --release --dart-define=API_URL=...`).
+* `make build-windows` → Compila ejecutable para Windows (`flutter build windows --release --dart-define=API_URL=...`).
+* `make clean` → Limpia artefactos de compilación (`flutter clean`).
+
+> **Tip:** Puedes cambiar la URL del backend al compilar con `make build API_URL=https://otra-url.com/api`. Por defecto en producción apunta al backend de Azure (`https://api-upninventario2026.azurewebsites.net/api`). En desarrollo (`make dev`), apunta automáticamente a `http://localhost:5000/api`.
 
 #### Atajos útiles en la terminal mientras corre `make dev`:
 * **`r`** → **Hot Reload** (aplica cambios en caliente).

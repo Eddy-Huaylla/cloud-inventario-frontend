@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.3] - 2026-11-06
+
+### Added
+- Centralized `AppConfig` supporting compile-time backend URL overrides (`--dart-define=API_URL=...`).
+- Automated GitHub Actions workflow to build and attach Android APK (`app-release.apk`) and Windows Desktop (`inventario-windows-x64.zip`) to GitHub Releases.
+- Multi-platform build targets in `Makefile` (`make build`, `make build-apk`, `make build-windows`).
+- Detailed build and configuration documentation in `README.md` and `docs/DEVELOPMENT.md`.
+
+### Changed
+- Refactored all HTTP services (`LoginService`, `ComboService`, `ProductoService`, `InventarioService`) to consume `AppConfig.baseUrl`.
+- Moved `http` package to runtime `dependencies` in `pubspec.yaml`.
+
 ## [0.1.2] - 2026-11-06
 
 ### Fixed

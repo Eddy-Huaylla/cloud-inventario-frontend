@@ -1,9 +1,10 @@
 import 'dart:convert';
 import 'package:http/http.dart' as http;
+import '../config/app_config.dart';
 import '../models/usuario.dart';
 
 class LoginService {
-  final String baseUrl = 'http://localhost:5000/api';
+  String get baseUrl => AppConfig.baseUrl;
 
   Future<Usuario?> loginUsuario(String codUsuario, String dscClave) async {
     try {
