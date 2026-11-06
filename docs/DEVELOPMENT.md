@@ -20,7 +20,7 @@ Solo necesitas tener instalado en tu PC:
 3. **Navegador Web** (**Google Chrome** o **Microsoft Edge**) para abrir `http://localhost:8080` y utilizar el micrófono en las funciones de reconocimiento de voz.
 4. **Conexión a Internet** para consumir el Backend API desplegado en Azure:
    ```text
-   https://webapiupninventario.azurewebsites.net/api
+   http://localhost:5000/api
    ```
 
 ---
@@ -118,7 +118,7 @@ Luego abre en el navegador de tu PC:
   3. Inicia nuevamente **Docker Desktop**, espera a que indique *"Engine running"* y vuelve a ejecutar `Dev Containers: Reopen in Container`.
 
 ### 2. Error al iniciar sesión: `Error de conexión con el servidor`
-* **Causa:** Sin conexión al servicio en Azure (`https://webapiupninventario.azurewebsites.net/api`) o el App Service se encuentra en arranque en frío (*cold start*).
+* **Causa:** Sin conexión al servicio en Azure (`http://localhost:5000/api`) o el App Service se encuentra en arranque en frío (*cold start*).
 * **Solución:**
-  1. Verifica que el endpoint responda abriendo `https://webapiupninventario.azurewebsites.net/api/Producto/ListarProducto` en tu navegador.
+  1. Verifica que el endpoint responda abriendo `http://localhost:5000/api/Producto/ListarProducto` en tu navegador.
   2. Si deseas apuntar temporalmente a un backend local (`https://localhost:44324/api`), actualiza `baseUrl` en `lib/services/`.

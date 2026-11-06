@@ -3,7 +3,7 @@ import 'package:http/http.dart' as http;
 import '../models/usuario.dart';
 
 class LoginService {
-  final String baseUrl = 'https://webapiupninventario.azurewebsites.net/api';
+  final String baseUrl = 'http://localhost:5000/api';
 
   Future<Usuario?> loginUsuario(String codUsuario, String dscClave) async {
     try {

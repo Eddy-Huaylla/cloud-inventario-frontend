@@ -4,7 +4,7 @@ import '../models/combos.dart';
 
 class ComboService {
   static const String baseUrl =
-      'https://webapiupninventario.azurewebsites.net/api';
+      'http://localhost:5000/api';
 
   static Future<List<Combos>> obtenerTipos() async {
     try {

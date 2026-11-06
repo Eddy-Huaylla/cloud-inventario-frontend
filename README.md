@@ -21,7 +21,7 @@ Aplicación multiplataforma desarrollada en **Flutter** para el control y gesti�
 * **Arquitectura:** MVVM (*Model - View - ViewModel*) con `ChangeNotifier`
 * **Reconocimiento de Voz:** [`speech_to_text`](https://pub.dev/packages/speech_to_text) (`^7.3.0`)
 * **Cliente HTTP:** [`http`](https://pub.dev/packages/http) (`^1.2.0`)
-* **Backend consumido:** API REST en Azure (`https://webapiupninventario.azurewebsites.net/api`)
+* **Backend consumido:** API REST en Azure (`http://localhost:5000/api`)
 * **Entorno de Desarrollo:** Docker & VS Code Dev Containers (`.devcontainer`)
 
 ---
@@ -34,7 +34,8 @@ Aplicación multiplataforma desarrollada en **Flutter** para el control y gesti�
 │   └── skills/                # Skills de arquitectura MVVM, API REST, Voz y UI Theme
 ├── .devcontainer/             # Configuración de contenedor de desarrollo (Docker + VS Code)
 ├── docs/
-│   └── DEVELOPMENT.md         # Guía detallada de instalación, Docker y troubleshooting
+│   ├── DEVELOPMENT.md         # Guía detallada de instalación, Docker y troubleshooting
+│   └── INFRASTRUCTURE.md      # Guía de envoltorios multiplataforma y despliegue en Azure
 ├── lib/
 │   ├── main.dart              # Punto de entrada de la aplicación
 │   ├── models/                # Modelos de datos (Usuario, Producto, Inventario, Combos)
@@ -68,4 +69,6 @@ Aplicación multiplataforma desarrollada en **Flutter** para el control y gesti�
 | `make build` | Compila la aplicación para Web (producción) | `flutter build web` |
 | `make clean` | Limpia la caché de compilación | `flutter clean` |
 
-📖 **¿Primera vez configurando el proyecto?** Revisa la **[Guía Completa de Desarrollo y Docker (`docs/DEVELOPMENT.md`)](./docs/DEVELOPMENT.md)** para ver los requisitos previos, detalles de volúmenes, sincronización de permisos (`UID/GID`) y solución de problemas.
+📖 **Documentación Técnica Adicional:**
+* **[Guía Completa de Desarrollo y Docker (`docs/DEVELOPMENT.md`)](./docs/DEVELOPMENT.md):** Requisitos previos, detalles de volúmenes, sincronización de permisos (`UID/GID`) y solución de problemas.
+* **[Guía de Envoltorios y Despliegue en Azure (`docs/INFRASTRUCTURE.md`)](./docs/INFRASTRUCTURE.md):** Cómo usar y configurar cada envoltorio (`web/`, `android/`, `windows/`, `linux/`, `ios/`, `macos/`), arquitectura en Azure (`Azure Static Web Apps`), costos y distribución de instaladores.
