@@ -1,4 +1,4 @@
-name: Deploy Frontend (Flutter Web) to Azure Storage Static Website
+name: Deploy Frontend (Web, Android APK & Windows)
 
 on:
   push:
@@ -6,10 +6,16 @@ on:
       - '[0-9]+.[0-9]+.[0-9]+'
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
-  build-and-deploy:
+  # -------------------------------------------------------------
+  # 1. WEB: Despliegue en Azure Storage Static Website ($web)
+  # -------------------------------------------------------------
+  deploy-web:
     runs-on: ubuntu-latest
-    name: Build Flutter Web & Deploy to Azure Blob Storage
+    name: Build & Deploy Flutter Web
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -24,7 +30,12 @@ jobs:
         run: flutter pub get
 
       - name: Build Flutter Web (Release)
-        run: flutter build web --release
+        run: |
+          API_URL="${{ vars.BACKEND_API_URL }}"
+          if [ -z "$API_URL" ]; then
+            API_URL="https://api-upninventario2026.azurewebsites.net/api"
+          fi
+          flutter build web --release --dart-define=API_URL="$API_URL"
 
       - name: Upload to Azure Storage Static Website ($web)
         run: |
@@ -34,3 +45,109 @@ jobs:
             --source 'build/web' \
             --overwrite
 
+  # -------------------------------------------------------------
+  # 2. ANDROID: Compilación de APK descargable
+  # -------------------------------------------------------------
+  build-apk:
+    runs-on: ubuntu-latest
+    name: Build Android APK
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Set up Flutter SDK
+        uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Build Android APK (Release)
+        run: |
+          API_URL="${{ vars.BACKEND_API_URL }}"
+          if [ -z "$API_URL" ]; then
+            API_URL="https://api-upninventario2026.azurewebsites.net/api"
+          fi
+          flutter build apk --release --dart-define=API_URL="$API_URL"
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-release
+          path: build/app/outputs/flutter-apk/app-release.apk
+
+  # -------------------------------------------------------------
+  # 3. WINDOWS: Compilación de ejecutable (.exe) de Escritorio
+  # -------------------------------------------------------------
+  build-windows:
+    runs-on: windows-latest
+    name: Build Windows Desktop
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Flutter SDK
+        uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Build Windows Desktop (Release)
+        shell: bash
+        run: |
+          API_URL="${{ vars.BACKEND_API_URL }}"
+          if [ -z "$API_URL" ]; then
+            API_URL="https://api-upninventario2026.azurewebsites.net/api"
+          fi
+          flutter build windows --release --dart-define=API_URL="$API_URL"
+
+      - name: Compress Windows bundle
+        shell: pwsh
+        run: |
+          Compress-Archive -Path build\windows\x64\runner\Release\* -DestinationPath build\inventario-windows-x64.zip
+
+      - name: Upload Windows artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: inventario-windows
+          path: build\inventario-windows-x64.zip
+
+  # -------------------------------------------------------------
+  # 4. GITHUB RELEASE: Publicar APK y Windows ZIP como descargables
+  # -------------------------------------------------------------
+  publish-release:
+    runs-on: ubuntu-latest
+    name: Publish GitHub Release with Artifacts
+    needs: [deploy-web, build-apk, build-windows]
+    if: startsWith(github.ref, 'refs/tags/')
+    steps:
+      - name: Download APK artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: app-release
+          path: ./release-assets
+
+      - name: Download Windows artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: inventario-windows
+          path: ./release-assets
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            ./release-assets/app-release.apk
+            ./release-assets/inventario-windows-x64.zip
+          generate_release_notes: true

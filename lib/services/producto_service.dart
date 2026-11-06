@@ -1,10 +1,10 @@
 import 'dart:convert';
 import 'package:http/http.dart' as http;
-
+import '../config/app_config.dart';
 import '../models/producto.dart';
 
 class ProductoService {
-  static const String baseUrl = 'http://localhost:5000/api';
+  static String get baseUrl => AppConfig.baseUrl;
 
   // =========================================================
   // REGISTRAR PRODUCTO

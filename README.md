@@ -62,12 +62,57 @@ Aplicación multiplataforma desarrollada en **Flutter** para el control y gesti�
 
 | Comando | Descripción | Equivalente Flutter |
 | :--- | :--- | :--- |
-| `make dev` | Levanta el servidor web en `0.0.0.0:8080` | `flutter run -d web-server --web-hostname 0.0.0.0 --web-port 8080` |
+| `make dev` | Levanta servidor web local en `0.0.0.0:8080` (apunta a localhost) | `flutter run -d web-server --web-hostname 0.0.0.0 --web-port 8080` |
 | `make install` | Descarga las dependencias del proyecto | `flutter pub get` |
 | `make lint` | Ejecuta el analizador estático de código | `flutter analyze` |
 | `make test` | Ejecuta los tests del proyecto | `flutter test` |
-| `make build` | Compila la aplicación para Web (producción) | `flutter build web` |
+| `make build` | Compila versión Web apuntando a Azure | `flutter build web --release --dart-define=API_URL=...` |
+| `make build-apk` | Compila instalador Android APK apuntando a Azure | `flutter build apk --release --dart-define=API_URL=...` |
+| `make build-windows` | Compila ejecutable de Windows apuntando a Azure | `flutter build windows --release --dart-define=API_URL=...` |
 | `make clean` | Limpia la caché de compilación | `flutter clean` |
+
+---
+
+## Configuración de Entornos y Compilación Multiplataforma (`--dart-define`)
+
+El proyecto centraliza la URL del backend en [`lib/config/app_config.dart`](./lib/config/app_config.dart) siguiendo el estándar oficial de Google Flutter con `String.fromEnvironment`:
+
+* **Por defecto (desarrollo local sin parámetros):** Apunta a `http://localhost:5000/api`.
+* **Personalizado / Producción:** Se inyecta la URL del backend en tiempo de compilación con el parámetro `--dart-define=API_URL=<URL>`.
+
+### Ejemplos de Compilación por Plataforma:
+
+#### 1. Flutter Web (Producción)
+```bash
+# Con Flutter CLI:
+flutter build web --release --dart-define=API_URL=https://api-upninventario2026.azurewebsites.net/api
+
+# O con Makefile:
+make build
+make build API_URL=https://mi-otra-api.azurewebsites.net/api
+```
+
+#### 2. Android (Instalador APK)
+```bash
+# Con Flutter CLI:
+flutter build apk --release --dart-define=API_URL=https://api-upninventario2026.azurewebsites.net/api
+
+# O con Makefile:
+make build-apk
+```
+*El binario generado se ubicará en `build/app/outputs/flutter-apk/app-release.apk`.*
+
+#### 3. Windows (Escritorio PC)
+```bash
+# Con Flutter CLI:
+flutter build windows --release --dart-define=API_URL=https://api-upninventario2026.azurewebsites.net/api
+
+# O con Makefile:
+make build-windows
+```
+*El ejecutable y sus librerías se ubicarán en `build/windows/x64/runner/Release/`.*
+
+---
 
 📖 **Documentación Técnica Adicional:**
 * **[Guía Completa de Desarrollo y Docker (`docs/DEVELOPMENT.md`)](./docs/DEVELOPMENT.md):** Requisitos previos, detalles de volúmenes, sincronización de permisos (`UID/GID`) y solución de problemas.
