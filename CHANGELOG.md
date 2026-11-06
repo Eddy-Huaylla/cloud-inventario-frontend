@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-11-06
+
 ### Added
 - Initial release of the UPN Inventario client application built with Flutter 3.x and Dart 3.x.
 - MVVM architecture pattern implemented with `ChangeNotifier` separating Views, ViewModels, Services, and Models.
