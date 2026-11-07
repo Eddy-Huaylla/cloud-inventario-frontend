@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.5] - 2026-11-07
+
 ### Changed
 - Modernize the authentication loading state in `Login` (`lib/views/login.dart`) with an `AnimatedSwitcher` button transition and a glassmorphic (`BackdropFilter`) loading overlay card aligned with `AppColors` and `AppTextStyles`.
 
