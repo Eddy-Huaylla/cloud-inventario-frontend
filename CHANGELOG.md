@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- Add `INTERNET` and `ACCESS_NETWORK_STATE` permissions to `AndroidManifest.xml` to allow network connectivity in release APK builds.
+- Add `RECORD_AUDIO` permission to `AndroidManifest.xml` for speech-to-text functionality.
+- Enable `usesCleartextTraffic` in Android application configuration.
+
 ## [0.1.3] - 2026-11-06
 
 ### Added
